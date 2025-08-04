@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 2</title>
+</head>
+<body>
+  <h1>Check the Console for Promise Rejection</h1>
+</body>
+<script>
+  const myPromise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+      reject("Something went wrong");
+    }, 1000);
+  });
+
+  myPromise
+    .then(message => {
+      console.log("Success:", message);
+    })
+    .catch(error => {
+      console.error("Error:", error);
+    });
+</script>
+</html>

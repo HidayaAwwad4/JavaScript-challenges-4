@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 11</title>
+</head>
+<body>
+  <h1>Callback Example: Simulate DB Read</h1>
+</body>
+<script>
+  function readFromDatabase(callback) {
+    setTimeout(() => {
+      const data = { id: 1, name: "Hidaya", age: 25 };
+      callback(data);
+    }, 2000); 
+  }
+
+  readFromDatabase(function(data) {
+    console.log("Data from database:", data);
+  });
+</script>
+</html>

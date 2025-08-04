@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 8</title>
+</head>
+<body>
+  <h1>Convert Callback to Async/Await</h1>
+</body>
+<script>
+  function delayedMessageCallback(message, callback) {
+    setTimeout(() => {
+      callback(message);
+    }, 2000);
+  }
+
+  function delayedMessagePromise(message) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(message);
+      }, 2000);
+    });
+  }
+
+  async function showMessage() {
+    const msg = await delayedMessagePromise("Hello from async/await!");
+    console.log(msg);
+  }
+
+  showMessage();
+</script>
+</html>

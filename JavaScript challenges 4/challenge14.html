@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 14</title>
+</head>
+<body>
+  <h1>Callback with setTimeout Example</h1>
+</body>
+<script>
+  function asyncOperation(callback) {
+    setTimeout(() => {
+      callback("Operation completed after delay");
+    }, 2000);
+  }
+
+  asyncOperation(function(message) {
+    console.log(message);
+  });
+</script>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 15</title>
+</head>
+<body>
+  <h1>Handle Multiple Callbacks Sequentially</h1>
+</body>
+<script>
+  function runCallbacksSequentially(callbacks) {
+    let index = 0;
+
+    function next(result) {
+      if (result !== undefined) {
+        console.log("Callback result:", result);
+      }
+      if (index < callbacks.length) {
+        callbacks[index](next);
+        index++;
+      }
+    }
+
+    next();
+  }
+
+  const callbacks = [
+    (done) => setTimeout(() => done("First callback finished"), 1000),
+    (done) => setTimeout(() => done("Second callback finished"), 1000),
+    (done) => setTimeout(() => done("Third callback finished"), 1000),
+  ];
+
+  runCallbacksSequentially(callbacks);
+</script>
+</html>

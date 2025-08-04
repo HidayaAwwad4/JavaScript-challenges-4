@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>challenge 9</title>
+</head>
+<body>
+  <h1>Parallel Async Calls with Promise.all()</h1>
+</body>
+<script>
+  function waitAndReturn(value, delay) {
+    return new Promise(resolve => {
+      setTimeout(() => {
+        resolve(value);
+      }, delay);
+    });
+  }
+
+  async function fetchAll() {
+    try {
+      const results = await Promise.all([
+        waitAndReturn("Result 1", 1000),
+        waitAndReturn("Result 2", 1500),
+        waitAndReturn("Result 3", 500)
+      ]);
+      console.log("All results:", results);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  }
+
+  fetchAll();
+</script>
+</html>
